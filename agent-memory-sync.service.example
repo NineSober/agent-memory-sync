@@ -1,0 +1,11 @@
+[Unit]
+Description=Filtered agent memory sync (one locked cycle)
+After=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+TimeoutStartSec=50min
+# Keep your tunnel dependencies, publisher identity and local credential loader.
+# Set the real absolute paths locally. Never place secrets in this file.
+ExecStart=/usr/bin/python3 -IB /path/to/agent-memory-sync/cloud_sync.py /path/to/agent-memory-sync/config.json sync
