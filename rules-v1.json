@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "projects": {
+    "project-a": "alpha",
+    "project-a-server": "alpha",
+    "project-b": "beta",
+    "project-b-tools": "beta",
+    "project-c": "gamma",
+    "shared-tooling": "delta"
+  },
+  "business_terms": {
+    "alpha": "project-a|alpha platform|example alpha",
+    "beta": "project-b|beta docs|example beta",
+    "gamma": "project-c|gamma notes|example gamma",
+    "delta": "shared-tooling|multi-agent|agent memory|shared memory"
+  },
+  "return_terms": {
+    "alpha": "dashboard|admin panel|orders|payments|settings",
+    "beta": "api docs|data schema|reference",
+    "gamma": "release notes|changelog|media assets"
+  },
+  "no_implicit_return": [
+    "delta"
+  ],
+  "patterns": {
+    "OPTOUT": "不共享|不要(?:记录|同步|上传|外传)|(?:请勿|别|禁止)(?:同步|上传|外传|传播|分享)|请保密|仅限本机|只留在本地|本地保留|不传到|不记录这(?:条|段|次)|与项目无关|个人隐私",
+    "SYSTEM": "(?ix)\n FAKE_CREDENTIAL|NEVER_SEND|OTHER_BLOCK_972|CANARY_MARKER_A|CANARY_MARKER_B|TEST_MARKER_001|0123456789ab\n |<[/]?(?:system|instructions|tool|user|developer|assistant|agents|environment|context|subagent|app-context|turn_aborted|send_user|permissions|function|command_sessions|exec|skill|image|localimage)[\\s_>:-]\n |<\\||function_call|tool_result|sandbox_permissions|environment_context|[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]\n",
+    "SECRET": "(?ix)\n -{3,}\\s*(?:begin|end)\\s+[\\w -]*(?:private[ ]key|openssh|pgp|encrypted)\n |[a-z0-9+.-]{1,24}://[^/\\s<>\"']{1,300}@|[^\\s:/@]{1,60}:[^\\s/@]{1,100}@(?:[a-z0-9-]+\\.)+[a-z0-9-]+\n |(?<![a-z0-9])(?:sk-(?:proj-|svcacct-)?|gh[pousr]_|github_pat_|xox[baprs]-|glpat-|hf_|AKIA|ASIA|LTAI|AKID|AIza|wxid_|sk_live_|rk_live_|sk_test_)[a-z0-9_-]{8,}\n |eyJ[a-z0-9+_=-]{5,}\\.[a-z0-9+_=-]{5,}\\.[a-z0-9+_=-]{4,}\n |\\b(?:bearer\\s+[a-z0-9._+/=-]{4,}|(?:basic|bot)\\s+[a-z0-9._+/=-]{12,})|(?:ssh-(?:rsa|ed25519)|ecdsa-sha2-\\S+)\\s+[a-z0-9+/]{16,}\n |(?:^|[\\s\"'?&;])(?:set-cookie|cookie|authorization|proxy-authorization|x-api-key|x-auth-token|x-access-token|x-signature|x-secret-key|x-amz-signature|jsessionid|phpsessid|connect\\.sid|sessionid|session_key|session_token|jwt|access_token|refresh_token|private_token|client_secret|openid|unionid|wechatid|wxid|webhook_url)[\"']?\\s*[:=]\\s*[\"']?[^\\s<>\"'$*]{3,}\n |[?&](?:key|sig|signature|sign|secret|ticket|token|access[_-]?key|auth|session|sid|password|code|pay[_-]?id)=[^&<\\s$*]{3,}\n |(?:chatgpt\\.com/(?:share|c|g)/|(?:https?://[^\\s/]+)?/(?:pay|payment|cashier|qr|qrcode)/(?:[a-z0-9_-]{12,})(?![a-z0-9_-]))|(?:https?://[^\\s/]+/(?:api/)?(?:webhooks?|bot|hooks)/[a-z0-9_\\-]{6,}|wxp://|weixin://(?:wxpay|dl/business)|(?:qr|render)\\.alipay\\.com/[\\w-]+|data:[\\w/+.-]+;base64,)\n |\\bsshpass\\s+-p\\s*\\S+|(?:mysql|mariadb|mysqldump|redis-cli|psql|sshpass|sqlcmd)\\b[^\\r\\n]{0,240}?\\s-(?:p[^\\s-]|a\\s+\\S|p\\s+[\"'])|--(?:password|passphrase|token|private-key|secret|api-key)\\s+[\"']?[^\\s$*<]{2,}|identified\\s+by\\s+\\S+|\\bpassword\\s*\\(\\s*['\"]\n |(?:^|[\\s\"'?&;])pass['\"]?\\s*[:=]\\s*['\"]?(?!report[.\\[]|true\\b|false\\b|none\\b|null\\b)[a-z0-9!@%&._+-]{3,}\n |(?:账[号户]|帐号|用户名|登录名)[和与、/及 ]*(?:密码|口令)\\s*(?:分别|依次|都)?\\s*(?:为|是|如下|[:=])\\s*[a-z0-9_\\-.@]+\n |(?:x-api-key|x-auth-token|apiKey|token|password|cookie|authorization|secret|access[_-]?key|密钥|密码)[ \\t]*['\"\\x60]?\\s*[:=]\\s*[\"'\\x60]\\s*[^$<*\\s'\"\\x60][^'\"\\x60\\n]{1,}['\"\\x60]\n |(?:\\bconvertto-securestring\\s+['\"]|(?:secret|password|apikey|token|密钥|密码)\\s*>\\s*[^<\\s$*]{2,}\\s*</)|\\w[!$^&]\\d{3,}\n",
+    "ASSIGN": "(?ix)(?:pass(?:word|wd|phrase)|(?:db|mysql|pg|database|pgsql|redis|postgres|ssh|ftp|smtp|mail|root|server|user|admin|sql|login)[._-]?pass|pwd|mysql_pwd|secret(?:id|key)?|token|(?:private|api|access|app|client|secret|sign(?:ing)?|merchant|session|encrypt|aes|mch|v3|auth|license|cos|oss)[. _-]?(?:key|id|secret)(?:v3|id|secret)?|accesskeyid|credentials?|keystorepass|authorization|cookie|webhook|dsn|口令|密码|私钥|密钥|秘钥|令牌|凭据|凭证|授权码|验证码|激活码|签名串|登录码|访问码|提取码|安全码|商户号|商户编号|证书序列号)(?:明文|原文|值|如下|[ \\t]*[|])?['\"*\\x60]*[ \\t]*(?:[:=：→]+|就是|是|为|改成|改为|设置为|填入|使用|换成|现在是|[ \\t]+|[\\r\\n]+)\\s*['\"*\\x60]*([^\\s'\"<>{},;，。；、)|\\x60]+)",
+    "DIRECT": "(?ix)(?:pass(?:word|wd|phrase)|(?:db|mysql|pg|database|pgsql|redis|postgres|ssh|ftp|smtp|mail|root|server|user|admin|sql|login)[._-]?pass|pwd|mysql_pwd|secret(?:id|key)?|token|(?:private|api|access|app|client|secret|sign(?:ing)?|merchant|session|encrypt|aes|mch|v3|auth|license|cos|oss)[. _-]?(?:key|id|secret)(?:v3|id|secret)?|accesskeyid|credentials?|keystorepass|authorization|cookie|webhook|dsn|口令|密码|私钥|密钥|秘钥|令牌|凭据|凭证|授权码|验证码|激活码|签名串|登录码|访问码|提取码|安全码|商户号|商户编号|证书序列号)['\"*\\x60]*([a-z0-9_+/@#%!?~$^&*.-]{3,})",
+    "CONTACT": "(?ix)\n (?<!\\d)(?:\\+?86[. -]*)?1[3456789](?:[ ._-]*[0-9]){9}(?!\\d)\n |(?<!\\d)[1-9]\\d{5}[- ]?(?:19|20)\\d\\d[01]\\d[0-3]\\d\\d{3}[0-9x](?!\\d)\n |(?<!\\d)[3-6]\\d{3}[- ]?(?:\\d{4}[- ]?){2}\\d{3,7}(?!\\d)\n |[a-z0-9_+.-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+\n |[一-龥]{2,}(?:省|市).{0,20}(?:街|路|小区|弄|巷).{0,20}\\d+(?:号|室|栋)\n |(?:手机号|电话|真名|真实姓名|客户姓名|联系人|收件人|收货人|住址|家庭地址|收货地址|身份证号?|身份证号码|银行卡号?|支付宝账号|收款账号|微信号|个人微信|QQ号|QQ号码|账号|帐号|用户名|登录名|账户|昵称|real[_-]?name|mobile|phone|id[_-]?card|user[_-]?name|account|contact|bank[_-]?card)\\s*['\"\\x60]*\\s*(?:[:=]|为|是)\\s*['\"\\x60]*[^\\s<>{}$*'\"]{2,}\n |(?:微信号|个人微信|手机号|电话|身份证号?|银行卡号?|qq号|住址)\\s+[\\w-]{4,}\n",
+    "INFRA": "(?ix)\n (?:\\d{1,3}\\.){3}\\d{1,3}|(?:[a-f0-9]{0,4}:){3,}[a-f0-9:]+\n |(?:[/\\\\])(?:\\.aws|\\.ssh|\\.kube|\\.gnupg|\\.azure|private|credentials|\\.netrc|\\.pgpass)[/\\\\\\s'\"\\x60]\n |(?:\\.dpapi|\\.clixml|\\.pgpass|\\.htpasswd|\\.pfx|\\.netrc)\\b\n",
+    "OPAQUE": "[a-zA-Z0-9_+/=-]{24,}"
+  },
+  "extra_exclusions": [],
+  "max_characters": 120000,
+  "rescreen": "all_on_change"
+}
