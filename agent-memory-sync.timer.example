@@ -1,0 +1,10 @@
+[Unit]
+Description=Agent memory sync every 15 minutes
+
+[Timer]
+OnCalendar=*-*-* *:00,15,30,45:00
+Persistent=true
+Unit=agent-memory-sync.service
+
+[Install]
+WantedBy=timers.target
